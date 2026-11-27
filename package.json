@@ -1,0 +1,22 @@
+{
+  "name": "fda-21cfr101-nutrition-rounding",
+  "version": "1.0.0",
+  "description": "FDA Nutrition Facts amount rounding and percent Daily Value reference",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shihaowei49-cloud/fda-21cfr101-nutrition-rounding.git"
+  },
+  "homepage": "https://shihaowei49-cloud.github.io/fda-21cfr101-nutrition-rounding/"
+}

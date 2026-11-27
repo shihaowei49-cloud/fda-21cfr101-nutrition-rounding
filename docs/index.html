@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="food">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check a Nutrition Facts amount and percent Daily Value with exact decimal arithmetic.">
+  <title>Nutrition Facts Rounding Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <p class="eyebrow">21 CFR 101.9 / U.S. STANDARD LABEL</p>
+      <a href="https://github.com/shihaowei49-cloud/fda-21cfr101-nutrition-rounding">Source on GitHub</a>
+    </header>
+    <div class="intro">
+      <h1>Nutrition Facts<br>Rounding Lab</h1>
+      <p>Compare a measured serving with its printed amount and Daily Value for adults and children age four and older.</p>
+    </div>
+    <div class="workspace">
+      <form id="label-form" class="controls">
+        <h2>Per-serving input</h2>
+        <label for="nutrient">Nutrient</label>
+        <select id="nutrient" name="nutrient"></select>
+        <div class="fields">
+          <div>
+            <label for="measured">Measured amount (<span id="unit">g</span>)</label>
+            <input id="measured" name="measured" type="text" inputmode="decimal" value="1.49" required>
+          </div>
+          <div>
+            <label for="basis">%DV basis</label>
+            <select id="basis" name="basis">
+              <option value="measured">Measured amount</option>
+              <option value="declared">Declared amount</option>
+            </select>
+          </div>
+        </div>
+        <div id="corrected-field" hidden>
+          <label for="corrected">Quality-corrected protein in g (optional)</label>
+          <input id="corrected" name="corrected" type="text" inputmode="decimal">
+        </div>
+        <div id="claim-field" hidden>
+          <label class="check"><input id="claim" name="claim" type="checkbox"> A fat, fatty acid, or cholesterol claim applies</label>
+        </div>
+        <fieldset>
+          <legend>Optional printed values to check</legend>
+          <div class="fields">
+            <div>
+              <label for="printed-amount">Printed amount</label>
+              <input id="printed-amount" name="printed-amount" type="text" placeholder="e.g. 1 or &lt;1">
+            </div>
+            <div>
+              <label for="printed-dv">Printed %DV</label>
+              <input id="printed-dv" name="printed-dv" type="text" inputmode="numeric" placeholder="e.g. 3">
+            </div>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button type="submit">Check declaration</button>
+          <button type="button" class="secondary" id="sample">Load sample</button>
+        </div>
+      </form>
+      <section class="result" aria-labelledby="result-title">
+        <h2 id="result-title">Expected declaration</h2>
+        <div class="metrics">
+          <div><span>Amount</span><strong id="output-amount">—</strong></div>
+          <div><span>Daily Value</span><strong id="output-dv">—</strong></div>
+        </div>
+        <p class="quiet" id="basis-note"></p>
+        <p class="status" id="status" role="status"></p>
+        <ul id="findings" class="findings" hidden></ul>
+        <p class="note">Vitamin D, calcium, iron, and potassium show %DV only. The checker compares against one display policy.</p>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to run the validator.</p></noscript>
+    <footer>
+      <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9">Read 21 CFR 101.9</a>
+      <p>Build the print panel with <a href="https://nutritionlabel.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_a">NutritionLabelPack</a> or organize kitchen permits and records with <a href="https://commissary.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_a">Commissary Permit Pack</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
